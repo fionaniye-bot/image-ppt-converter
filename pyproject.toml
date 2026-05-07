@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "image-ppt-converter"
+version = "2.0.0"
+description = "将NotebookLM生成的图片式PPT转换为完全可编辑的PPTX文件"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+
+authors = [
+    {name = "fionaniye-bot"},
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Office/Business :: Office Suites",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+
+dependencies = [
+    "python-pptx>=0.6.21",
+    "opencv-python>=4.5.0",
+    "opencv-contrib-python-headless>=4.5.0",
+    "pillow>=9.0.0",
+    "lxml>=4.9.0",
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+paddleocr = [
+    "paddlepaddle>=2.5.0",
+    "paddleocr>=2.7.0",
+]
+tesseract = [
+    "pytesseract>=0.3.10",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/fionaniye-bot/image-ppt-converter"
+Repository = "https://github.com/fionaniye-bot/image-ppt-converter"
+
+[project.scripts]
+image-ppt-converter = "image_ppt_converter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["image_ppt_converter*"]
